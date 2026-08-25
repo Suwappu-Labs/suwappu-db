@@ -20,10 +20,12 @@ ignore = [
     # move-vm-runtime. Hot-path non-cryptographic hash.
     "RUSTSEC-2025-0057",
     # pqcrypto-{traits,internals,mldsa} are unmaintained: upstream
-    # PQClean was archived (2026). No vulnerability — these are the
-    # ML-DSA (FIPS 204) bindings used for PQ anchor signatures.
-    # Migration to the pure-Rust `ml-dsa` (RustCrypto) crate is tracked;
-    # until it lands, the PQClean-backed impl is the reference.
+    # PQClean was archived (2026). No vulnerability. The migration to the
+    # pure-Rust `ml-dsa` (RustCrypto) crate has landed, so these no longer
+    # reach any shipped artifact — they survive as dev-dependencies only,
+    # generating the vectors the production-pqc tests use to prove the new
+    # verifier accepts signatures made by the one it replaced. Drop together
+    # with that dev-dependency. Keep in sync with deny.toml.
     "RUSTSEC-2026-0162",
     "RUSTSEC-2026-0163",
     "RUSTSEC-2026-0166",
