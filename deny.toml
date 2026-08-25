@@ -29,10 +29,13 @@ ignore = [
     # Will drop once Aptos migrates upstream.
     "RUSTSEC-2025-0057",
     # pqcrypto-{traits,internals,mldsa} unmaintained: upstream PQClean
-    # archived (2026). No vulnerability — these are the ML-DSA (FIPS 204)
-    # bindings backing the PQ anchor signatures. Migration to the
-    # pure-Rust `ml-dsa` (RustCrypto) crate is tracked; until then the
-    # PQClean-backed impl is the reference. Keep in sync with .cargo/audit.toml.
+    # archived (2026). No vulnerability. The migration to the pure-Rust
+    # `ml-dsa` (RustCrypto) crate has landed, so these no longer reach any
+    # shipped artifact: they survive as dev-dependencies of suwappudb-bridge
+    # only, generating the vectors the production-pqc tests use to prove the
+    # new verifier accepts signatures made by the one it replaced.
+    # Drop together with that dev-dependency once the pure-Rust backend has
+    # held for a release. Keep in sync with .cargo/audit.toml.
     "RUSTSEC-2026-0162",
     "RUSTSEC-2026-0163",
     "RUSTSEC-2026-0166",
