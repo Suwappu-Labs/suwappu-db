@@ -30,11 +30,11 @@ serde_json = "1"
 # Pinned to `aptos-node-v1.44.9-hotfix` — current mainnet stable.
 # Not on crates.io; only available from aptos-labs/aptos-core git.
 # See `docs/spec/move-execution.md` for the dep-subset rationale.
-move-binary-format = { git = "https://github.com/aptos-labs/aptos-core", tag = "aptos-node-v1.44.9-hotfix", optional = true }
-move-bytecode-verifier = { git = "https://github.com/aptos-labs/aptos-core", tag = "aptos-node-v1.44.9-hotfix", optional = true }
-move-core-types = { git = "https://github.com/aptos-labs/aptos-core", tag = "aptos-node-v1.44.9-hotfix", optional = true }
-move-vm-runtime = { git = "https://github.com/aptos-labs/aptos-core", tag = "aptos-node-v1.44.9-hotfix", optional = true }
-move-vm-types = { git = "https://github.com/aptos-labs/aptos-core", tag = "aptos-node-v1.44.9-hotfix", optional = true }
+move-binary-format = { git = "https://github.com/aptos-labs/aptos-core", rev = "e9051e97994eb73b18c185268953efa68586f9fa", optional = true }
+move-bytecode-verifier = { git = "https://github.com/aptos-labs/aptos-core", rev = "e9051e97994eb73b18c185268953efa68586f9fa", optional = true }
+move-core-types = { git = "https://github.com/aptos-labs/aptos-core", rev = "e9051e97994eb73b18c185268953efa68586f9fa", optional = true }
+move-vm-runtime = { git = "https://github.com/aptos-labs/aptos-core", rev = "e9051e97994eb73b18c185268953efa68586f9fa", optional = true }
+move-vm-types = { git = "https://github.com/aptos-labs/aptos-core", rev = "e9051e97994eb73b18c185268953efa68586f9fa", optional = true }
 # bytes::Bytes is the return shape of the Aptos ModuleBytesStorage +
 # ResourceResolver traits. Already in the transitive tree from
 # aptos-core but we declare it ourselves so our `use bytes::Bytes`
@@ -65,8 +65,14 @@ ark-serialize = { version = "0.4", optional = true, default-features = false }
 # Default (none): mock executor for Phase 1.
 # production-move-executor: real Aptos move-vm-runtime (S9.5b+).
 # Pulls move-binary-format / move-bytecode-verifier / move-vm-runtime
-# / move-vm-types / move-core-types from aptos-labs/aptos-core
-# (tag aptos-node-v1.44.9-hotfix).
+# / move-vm-types / move-core-types from aptos-labs/aptos-core.
+#
+# Pinned by rev, not by tag: a git tag is mutable, so a re-pointed tag
+# would change the bytecode verifier and interpreter under us on the next
+# `cargo update`, with the lockfile happily recording the new commit. The
+# rev below is aptos-node-v1.48.7-hotfix as it resolved on 2026-08-25.
+# Keep the tag name in this comment when bumping so the provenance of the
+# rev stays readable.
 production-move-executor = [
     "dep:bytes",
     "dep:move-binary-format",
