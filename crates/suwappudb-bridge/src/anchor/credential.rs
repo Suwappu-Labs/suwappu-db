@@ -32,11 +32,7 @@ use k256::ecdsa::{RecoveryId, Signature, VerifyingKey};
 use sha3::{Digest, Keccak256};
 
 #[cfg(feature = "production-pqc")]
-use pqcrypto_mldsa::mldsa65;
-#[cfg(feature = "production-pqc")]
-use pqcrypto_traits::sign::{
-    DetachedSignature as _, PublicKey as _, SecretKey as _, VerificationError,
-};
+use ml_dsa::{EncodedSignature, EncodedVerifyingKey, MlDsa65, Signature as MlDsaSig, VerifyingKey as MlDsaVk};
 
 /// Length of a recoverable secp256k1 signature: r (32) || s (32) || v (1).
 pub const ECDSA_SIG_LEN: usize = 65;
@@ -240,15 +236,21 @@ pub fn verify_mldsa65(
     signature_bytes: &[u8],
     public_key_bytes: &[u8],
 ) -> Result<(), MlDsaVerifyError> {
-    let sig = mldsa65::DetachedSignature::from_bytes(signature_bytes)
+    let sig_enc = EncodedSignature::<MlDsa65>::try_from(signature_bytes)
         .map_err(|_| MlDsaVerifyError::MalformedSignature)?;
-    let pk = mldsa65::PublicKey::from_bytes(public_key_bytes)
+    let pk_enc = EncodedVerifyingKey::<MlDsa65>::try_from(public_key_bytes)
         .map_err(|_| MlDsaVerifyError::MalformedSignature)?;
+    // A signature that is the right length but has out-of-range coefficients is
+    // malformed rather than merely invalid, matching the previous split.
+    let sig = MlDsaSig::<MlDsa65>::decode(&sig_enc).ok_or(MlDsaVerifyError::MalformedSignature)?;
+    let pk = MlDsaVk::<MlDsa65>::decode(&pk_enc);
+
     let payload = eth_signed_message_hash(anchor);
-    match mldsa65::verify_detached_signature(&sig, &payload, &pk) {
-        Ok(()) => Ok(()),
-        Err(VerificationError::InvalidSignature) => Err(MlDsaVerifyError::InvalidSignature),
-        Err(_) => Err(MlDsaVerifyError::MalformedSignature),
+    // Empty context, matching the verifier this replaced.
+    if pk.verify_with_context(&payload, b"", &sig) {
+        Ok(())
+    } else {
+        Err(MlDsaVerifyError::InvalidSignature)
     }
 }
 

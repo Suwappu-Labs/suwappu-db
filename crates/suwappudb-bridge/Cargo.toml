@@ -36,14 +36,16 @@ k256 = { version = "0.13", features = ["ecdsa", "arithmetic"] }
 # ML-DSA-65 (FIPS 204) for AuthScheme::MlDsa65Hybrid (IQ-7 PQ surface).
 # Optional — pulled in only with `--features production-pqc` because the
 # C-based pqclean backend is heavy and has cross-compile gotchas under musl.
-pqcrypto-mldsa = { version = "0.1", default-features = false, optional = true }
-pqcrypto-traits = { version = "0.3", optional = true }
+# Pure-Rust FIPS 204 (RustCrypto). Replaced the pqcrypto-mldsa PQClean bindings,
+# unmaintained since PQClean was archived in 2026 (RUSTSEC-2026-0162).
+# Encodings are unchanged, so previously-issued anchor signatures still verify.
+ml-dsa = { version = "0.1", default-features = false, optional = true }
 
 [features]
 # Enables the ML-DSA-65 verifier path for AuthScheme::MlDsa65Hybrid.
-# Off by default to keep CI fast and avoid the pqclean C build until
-# the hybrid AND-gate dispatch (Step D) is ready.
-production-pqc = ["dep:pqcrypto-mldsa", "dep:pqcrypto-traits"]
+# Off by default until the hybrid AND-gate dispatch (Step D) is ready. The
+# pure-Rust verifier no longer needs a C toolchain to build.
+production-pqc = ["dep:ml-dsa"]
 # Propagates suwappudb-state's `production-move-executor` so bridge-side
 # integration tests can exercise the real Aptos MoveVM through
 # BundleExecutor::execute_with_move_runtime (S9.6).
@@ -55,3 +57,8 @@ tempfile = "3"
 tokio = { version = "1", features = ["macros", "rt"] }
 # rand for ECDSA signing key generation in roundtrip tests.
 rand = "0.8"
+# PQClean bindings, kept only so the production-pqc tests can generate vectors
+# with the implementation that ml-dsa replaced — every such test doubles as a
+# check that previously-issued signatures still verify. Not shipped.
+pqcrypto-mldsa = "0.1"
+pqcrypto-traits = "0.3"
