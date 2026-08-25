@@ -24,7 +24,9 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5a15f179cd60c4584b8a8c596927aadc462e27f2ca70c04e0071964a73ba7a75"
 dependencies = [
  "cfg-if",
+ "getrandom 0.3.4",
  "once_cell",
+ "serde",
  "version_check",
  "zerocopy",
 ]
@@ -1031,6 +1033,7 @@ checksum = "e5274423e17b7c9fc20b6e7e208532f9b19825d82dfd615708b70edd83df41f1"
 dependencies = [
  "ahash",
  "allocator-api2",
+ "equivalent",
 ]
 
 [[package]]
@@ -1526,7 +1529,7 @@ dependencies = [
 [[package]]
 name = "move-binary-format"
 version = "0.0.3"
-source = "git+https://github.com/aptos-labs/aptos-core?tag=aptos-node-v1.44.9-hotfix#77535b5674f03c31aacca5690efcbea74161cc05"
+source = "git+https://github.com/aptos-labs/aptos-core?rev=e9051e97994eb73b18c185268953efa68586f9fa#e9051e97994eb73b18c185268953efa68586f9fa"
 dependencies = [
  "anyhow",
  "backtrace",
@@ -1542,12 +1545,12 @@ dependencies = [
 [[package]]
 name = "move-borrow-graph"
 version = "0.0.1"
-source = "git+https://github.com/aptos-labs/aptos-core?tag=aptos-node-v1.44.9-hotfix#77535b5674f03c31aacca5690efcbea74161cc05"
+source = "git+https://github.com/aptos-labs/aptos-core?rev=e9051e97994eb73b18c185268953efa68586f9fa#e9051e97994eb73b18c185268953efa68586f9fa"
 
 [[package]]
 name = "move-bytecode-spec"
 version = "0.1.0"
-source = "git+https://github.com/aptos-labs/aptos-core?tag=aptos-node-v1.44.9-hotfix#77535b5674f03c31aacca5690efcbea74161cc05"
+source = "git+https://github.com/aptos-labs/aptos-core?rev=e9051e97994eb73b18c185268953efa68586f9fa#e9051e97994eb73b18c185268953efa68586f9fa"
 dependencies = [
  "once_cell",
  "quote",
@@ -1557,7 +1560,7 @@ dependencies = [
 [[package]]
 name = "move-bytecode-verifier"
 version = "0.1.0"
-source = "git+https://github.com/aptos-labs/aptos-core?tag=aptos-node-v1.44.9-hotfix#77535b5674f03c31aacca5690efcbea74161cc05"
+source = "git+https://github.com/aptos-labs/aptos-core?rev=e9051e97994eb73b18c185268953efa68586f9fa#e9051e97994eb73b18c185268953efa68586f9fa"
 dependencies = [
  "fail",
  "move-binary-format",
@@ -1571,7 +1574,7 @@ dependencies = [
 [[package]]
 name = "move-core-types"
 version = "0.0.4"
-source = "git+https://github.com/aptos-labs/aptos-core?tag=aptos-node-v1.44.9-hotfix#77535b5674f03c31aacca5690efcbea74161cc05"
+source = "git+https://github.com/aptos-labs/aptos-core?rev=e9051e97994eb73b18c185268953efa68586f9fa#e9051e97994eb73b18c185268953efa68586f9fa"
 dependencies = [
  "anyhow",
  "bcs",
@@ -1592,7 +1595,7 @@ dependencies = [
 [[package]]
 name = "move-vm-metrics"
 version = "0.1.0"
-source = "git+https://github.com/aptos-labs/aptos-core?tag=aptos-node-v1.44.9-hotfix#77535b5674f03c31aacca5690efcbea74161cc05"
+source = "git+https://github.com/aptos-labs/aptos-core?rev=e9051e97994eb73b18c185268953efa68586f9fa#e9051e97994eb73b18c185268953efa68586f9fa"
 dependencies = [
  "once_cell",
  "prometheus",
@@ -1601,7 +1604,7 @@ dependencies = [
 [[package]]
 name = "move-vm-profiler"
 version = "0.1.0"
-source = "git+https://github.com/aptos-labs/aptos-core?tag=aptos-node-v1.44.9-hotfix#77535b5674f03c31aacca5690efcbea74161cc05"
+source = "git+https://github.com/aptos-labs/aptos-core?rev=e9051e97994eb73b18c185268953efa68586f9fa#e9051e97994eb73b18c185268953efa68586f9fa"
 dependencies = [
  "move-vm-types",
  "once_cell",
@@ -1610,8 +1613,9 @@ dependencies = [
 [[package]]
 name = "move-vm-runtime"
 version = "0.1.0"
-source = "git+https://github.com/aptos-labs/aptos-core?tag=aptos-node-v1.44.9-hotfix#77535b5674f03c31aacca5690efcbea74161cc05"
+source = "git+https://github.com/aptos-labs/aptos-core?rev=e9051e97994eb73b18c185268953efa68586f9fa#e9051e97994eb73b18c185268953efa68586f9fa"
 dependencies = [
+ "ahash",
  "ambassador",
  "arc-swap",
  "bcs",
@@ -1642,7 +1646,7 @@ dependencies = [
 [[package]]
 name = "move-vm-types"
 version = "0.1.0"
-source = "git+https://github.com/aptos-labs/aptos-core?tag=aptos-node-v1.44.9-hotfix#77535b5674f03c31aacca5690efcbea74161cc05"
+source = "git+https://github.com/aptos-labs/aptos-core?rev=e9051e97994eb73b18c185268953efa68586f9fa#e9051e97994eb73b18c185268953efa68586f9fa"
 dependencies = [
  "ambassador",
  "bcs",
